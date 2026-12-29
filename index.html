@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><script>
+fetch("https://api.github.com/repos/turanquliyev040-ctrl/REPO_ADI/contents/")
+  .then(r=>r.json())
+  .then(files=>{
+    const f = files.find(x=>x.name.endsWith(".html") && x.name!=="index.html");
+    if(f) location.replace(encodeURIComponent(f.name) + location.search);
+  });
+</script>
